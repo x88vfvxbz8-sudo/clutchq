@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readDb, updateDb } from './store.js';
 import { buildCheckoutUrl, getPaymentConfig, notifyTelegramAdmin } from './payments.js';
+import { handleTelegramUpdate } from './telegramWebhook.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
@@ -470,6 +471,24 @@ app.post('/api/webhooks/payments', async (req, res) => {
   );
 
   res.json({ ok: true, order: updatedOrder, profile: updatedProfile });
+});
+
+app.post('/api/telegram/webhook', async (req, res) => {
+  const expectedSecret = (process.env.WEBHOOK_SECRET || '').trim();
+  if (expectedSecret) {
+    const providedSecret = req.get('x-telegram-bot-api-secret-token') || '';
+    if (providedSecret !== expectedSecret) {
+      return res.status(401).json({ error: 'Invalid Telegram webhook secret' });
+    }
+  }
+
+  try {
+    await handleTelegramUpdate(req.body);
+  } catch (err) {
+    console.error('Telegram webhook error:', err instanceof Error ? err.message : err);
+  }
+
+  res.json({ ok: true });
 });
 
 // Serve production static bundle if built
