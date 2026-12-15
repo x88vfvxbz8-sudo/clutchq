@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Chakra Petch", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090b10;
+    color: #f1f5f9;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(184, 255, 44, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 35% at 85% 0%, rgba(0, 229, 255, 0.08), transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.cq-card {
+  background: linear-gradient(180deg, rgba(22, 27, 41, 0.92) 0%, rgba(15, 19, 30, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.cq-card-pro {
+  background: linear-gradient(180deg, rgba(26, 34, 48, 0.96) 0%, rgba(14, 19, 30, 0.98) 100%);
+  border: 1px solid rgba(184, 255, 44, 0.42);
+  box-shadow:
+    0 0 0 1px rgba(184, 255, 44, 0.12),
+    0 16px 36px -14px rgba(184, 255, 44, 0.18);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090b10;
+}
+::-webkit-scrollbar-thumb {
+  background: #232a3b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333e57;
+}
